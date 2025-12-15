@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherSphere - Real-time Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-cloud-sun"></i> WeatherSphere</h1>
+            <p class="tagline">Real-time global weather insights</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input type="text" id="cityInput" placeholder="Enter city name (e.g., London, Tokyo)" autocomplete="off">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button id="locationBtn" title="Use my location">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                </div>
+                <div class="popular-cities">
+                    <p>Popular: 
+                        <span class="city-tag" data-city="London">London</span>
+                        <span class="city-tag" data-city="New York">New York</span>
+                        <span class="city-tag" data-city="Tokyo">Tokyo</span>
+                        <span class="city-tag" data-city="Dubai">Dubai</span>
+                        <span class="city-tag" data-city="Sydney">Sydney</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Current Weather Display -->
+            <section id="currentWeather" class="weather-card hidden">
+                <!-- Will be filled by JavaScript -->
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section id="forecastSection" class="forecast-section hidden">
+                <h2><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h2>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Will be filled by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Additional Info -->
+            <section id="extraInfo" class="extra-info hidden">
+                <h2><i class="fas fa-info-circle"></i> Weather Details</h2>
+                <div id="extraInfoContainer" class="extra-grid">
+                    <!-- Will be filled by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Share Section -->
+            <section id="shareSection" class="share-section hidden">
+                <button id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Share This Weather
+                </button>
+                <button id="refreshBtn">
+                    <i class="fas fa-redo"></i> Refresh
+                </button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by OpenWeatherMap API</p>
+            <p>Created with ❤️ for weather enthusiasts everywhere</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
